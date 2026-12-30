@@ -1,0 +1,92 @@
+---
+layout: layouts/base.njk
+permalink: /index.html
+title: Kaan Oktem
+isHome: true
+---
+{% from "partials/cards.njk" import ytCard %}
+<main>
+<section class="wrap channel">
+  <figure class="banner" id="play" aria-label="Interactive sketch of an event camera: move your pointer over it and an orange tracker box follows the dots you create.">
+    <canvas data-visual="tracker" data-interactive="yes"></canvas>
+    <figcaption class="cap"><span class="chip"><i aria-hidden="true"></i><span><b>Try it:</b> move your pointer here. Like an event camera, it only sees what changes, and the orange box is my tracker following you.</span></span></figcaption>
+  </figure>
+  <div class="chan-row">
+    <span class="ava big" aria-hidden="true">KO</span>
+    <div class="chan-text">
+      <h1>Kaan Oktem</h1>
+      <p class="ytmeta">@CS101-o · {{ collections.channel.length }} write-ups · Software and ML engineer</p>
+      <p class="chan-bio">{{ site.intro }}</p>
+      <div class="btns">
+        <a class="btn solid" href="#contact">Get in touch</a>
+        <a class="btn" href="{{ site.github }}">GitHub</a>
+        <a class="btn" href="{{ site.linkedin }}">LinkedIn</a>
+        <a class="btn" href="{{ site.cv | rel(page.url) }}">CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="work">
+  <div class="chips" role="group" aria-label="Filter">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="demo" aria-pressed="false">With demos</button>
+    <button type="button" data-filter="project" aria-pressed="false">Projects</button>
+    <button type="button" data-filter="experience" aria-pressed="false">Experience</button>
+    <button type="button" data-filter="writing" aria-pressed="false">Writing</button>
+  </div>
+  <ul class="ytgrid" id="yt-grid">
+    {%- for w in collections.channel %}{{ ytCard(w, page.url) }}{% endfor %}
+  </ul>
+</section>
+
+<section class="sec wrap" id="about">
+  <div class="sec-head">
+    <div><h2>About</h2></div>
+  </div>
+  <ul class="bento">
+    <li class="b-bio">
+      <h3>Who I am</h3>
+      <p>I studied Computer Science at the University of Manchester, where my dissertation tracked objects with a brain-inspired camera. Most of my work sits where a model and the software around it both have to work: a game that reads children's movements, a map that scores water mains, a startup that predicts airflow.</p>
+    </li>
+    <li class="b-now">
+      <h3>Now</h3>
+      <ul class="plain">
+        <li>Geospatial Programmer at DZ CIS (remote, Philadelphia)</li>
+        <li>Leading AirfoilLearner, part of Google for Startups</li>
+        <li>Open to software and machine-learning roles</li>
+      </ul>
+    </li>
+    <li class="b-tools">
+      <h3>Toolbox</h3>
+      <ul class="tags">
+        {%- for t in ["Python", "TypeScript", "C/C++", "SQL", "PyTorch", "snnTorch", "Hugging Face", "scikit-learn", "numba", "MediaPipe", "React", "Node.js", "Flask", "WebSockets", "Docker", "Git", "pytest", "Azure"] %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+    </li>
+    <li class="b-edu">
+      <h3>Education</h3>
+      <p><b>BSc (Hons) Computer Science</b><br>University of Manchester, 2026</p>
+      <p><a href="https://www.credly.com/badges/95917eeb-3f80-4666-964a-d096eed03de4">Microsoft Certified: Azure AI Fundamentals</a></p>
+    </li>
+    <li class="b-more">
+      <h3>Also</h3>
+      <p>AI Developer at Formula Student AI, IoT and spiking-network research at GEM Wind Turbine Technologies, technical writer for Planet Bee, ReachOut mentor and TED-Ed speaker.</p>
+    </li>
+  </ul>
+</section>
+
+<section class="wrap" id="contact">
+  <div class="contact">
+    <h2>Building something with ML or the web? Let's talk.</h2>
+    <div>
+      <p>I'm open to software and machine-learning roles. Email is the quickest way to reach me.</p>
+      <a class="mail" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <div class="btns">
+        <a class="btn solid" href="mailto:{{ site.email }}">Email me</a>
+        <a class="btn" href="{{ site.linkedin }}">LinkedIn</a>
+        <a class="btn" href="{{ site.cv | rel(page.url) }}">CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>

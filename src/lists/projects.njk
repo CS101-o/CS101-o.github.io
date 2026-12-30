@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+permalink: /projects/index.html
+title: Projects
+section: Projects
+summary: Articles on each of Kaan Oktem's projects, from event-camera tracking to an on-device legal assistant.
+---
+{% from "partials/cards.njk" import workCard %}
+<main class="wrap">
+  <header class="page-top">
+    <h1>Projects</h1>
+    <p>One article per project: the problem, what I built, how it works and what the numbers say.</p>
+  </header>
+  <ul class="grid">
+    {%- for p in collections.work %}{% if p.data.kind == "Project" %}{{ workCard(p, page.url) }}{% endif %}{% endfor %}
+  </ul>
+</main>

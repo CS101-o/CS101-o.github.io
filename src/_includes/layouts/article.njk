@@ -1,0 +1,54 @@
+---
+layout: layouts/base.njk
+---
+{%- from "partials/cards.njk" import ytNext %}
+<main class="wrap watch">
+  <div class="watch-main">
+    {%- if isPost %}
+    <figure class="stage" id="demo"><canvas data-visual="{{ visual }}" aria-hidden="true"></canvas></figure>
+    {%- else %}
+    <figure class="stage" id="demo"{% if demo and demo.drive and not demo.video %} data-drive="{{ demo.drive }}"{% endif %}>
+      {%- if demo and demo.video %}
+      <video src="{{ demo.video | rel(page.url) }}"{% if demo.poster %} poster="{{ demo.poster | rel(page.url) }}"{% endif %} controls playsinline preload="metadata"></video>
+      {%- else %}
+      <canvas data-visual="{{ visual }}" aria-hidden="true"></canvas>
+      {%- if demo and demo.drive %}<button class="play" type="button"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.6 6z"/></svg>Watch the demo</button>{% endif %}
+      {%- endif %}
+    </figure>
+    {%- endif %}
+    {%- if demo and demo.drive and not demo.video %}<p class="stage-note">The demo plays from Google Drive. If it doesn't load, <a href="https://drive.google.com/file/d/{{ demo.drive }}/view">open it on Drive</a>.</p>{% elif not demo %}<p class="stage-note">A live sketch of the idea, not a recording.</p>{% endif %}
+
+    <h1 class="wtitle">{{ title }}</h1>
+    <div class="wbar">
+      <a class="who" href="{{ '/index.html' | rel(page.url) }}"><span class="ava" aria-hidden="true">KO</span><span><b>Kaan Oktem</b><small>{{ kind }}{% if org %}, {{ org }}{% endif %}</small></span></a>
+      {% if links %}<div class="btns">{% for l in links %}<a class="btn{% if loop.first %} solid{% endif %}" href="{{ l.url | rel(page.url) }}">{{ l.label }}</a>{% endfor %}</div>{% endif %}
+    </div>
+
+    <div class="desc">
+      <p class="dmeta"><b>{% if isPost %}{{ page.date | monthYear }}{% else %}{{ period }}{% endif %}</b> · {{ content | readingTime }}{% if metric %} · <b class="accent">{{ metric }}</b> {{ metricLabel }}{% endif %}{% if draft %} <span class="draft">Draft</span>{% endif %}</p>
+      <p>{{ summary }}</p>
+      {%- if glance %}
+      <dl class="glance">
+        <div><dt>The problem</dt><dd>{{ glance.problem }}</dd></div>
+        <div><dt>What I did</dt><dd>{{ glance.did }}</dd></div>
+        <div><dt>The result</dt><dd>{{ glance.result }}</dd></div>
+      </dl>
+      {%- endif %}
+      {%- if role or stack %}
+      <p class="dfacts">{% if role %}<span><b>Role:</b> {{ role }}</span>{% endif %}</p>
+      {% if stack %}<ul class="tags">{% for s in stack %}<li>{{ s }}</li>{% endfor %}</ul>{% endif %}
+      {%- endif %}
+    </div>
+
+    <article class="prose">
+{{ content | safe }}
+    </article>
+  </div>
+
+  <aside class="upnext" aria-label="Up next">
+    <h2>Up next</h2>
+    <ol>
+      {%- for w in collections.channel %}{% if w.url != page.url %}{{ ytNext(w, page.url) }}{% endif %}{% endfor %}
+    </ol>
+  </aside>
+</main>

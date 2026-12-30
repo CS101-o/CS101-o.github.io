@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+permalink: /experience/index.html
+title: Experience
+section: Experience
+summary: Articles on each of Kaan Oktem's roles, from co-hosting Great UniHack with MLH to founding AirfoilLearner.
+---
+{% from "partials/cards.njk" import workCard %}
+<main class="wrap">
+  <header class="page-top">
+    <h1>Experience</h1>
+    <p>What I did in each role, how I did it, and what came of it. Client code is private, so the articles carry the detail.</p>
+  </header>
+  <ul class="grid">
+    {%- for e in collections.work %}{% if e.data.kind == "Experience" %}{{ workCard(e, page.url) }}{% endif %}{% endfor %}
+  </ul>
+  <p class="also">Earlier: AI Developer at Formula Student AI (YOLO cone detection and a reinforcement-learning racing line, 2023–24), and GEM Wind Turbine Technologies (IoT predictive maintenance and a spiking-network pitch-controller prototype, 2024–25). Also a technical writer for Planet Bee science magazine, a ReachOut mentor and a TED-Ed speaker.</p>
+</main>

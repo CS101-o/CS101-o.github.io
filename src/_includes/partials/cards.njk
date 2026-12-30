@@ -1,0 +1,96 @@
+{# The moving tile: a looping clip if there is one, otherwise the live sketch. #}
+{% macro tile(w, from) %}
+  {%- if w.data.demo and w.data.demo.clip %}
+  <video src="{{ w.data.demo.clip | rel(from) }}"{% if w.data.demo.poster %} poster="{{ w.data.demo.poster | rel(from) }}"{% endif %} muted loop playsinline preload="metadata" data-loop></video>
+  {%- else %}
+  <canvas data-visual="{{ w.data.visual }}"></canvas>
+  {%- endif %}
+  {%- if w.data.demo %}<span class="badge"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.6 6z"/></svg>Demo</span>{% endif %}
+{% endmacro %}
+
+{# Featured case study: a large tile beside the problem, what I did, and the result. #}
+{% macro featureRow(w, from, flip) %}
+<li class="feature{% if flip %} flip{% endif %}">
+  <a class="media" href="{{ w.url | rel(from) }}" tabindex="-1" aria-hidden="true">{{ tile(w, from) }}</a>
+  <div class="fbody">
+    <div class="kicker"><b>{{ w.data.kind }}</b><span class="nowrap">{{ w.data.period }}</span>{% if w.data.org %}<span>{{ w.data.org }}</span>{% endif %}</div>
+    <h3><a href="{{ w.url | rel(from) }}">{{ w.data.title }}</a></h3>
+    {%- if w.data.glance %}
+    <dl class="glance">
+      <div><dt>The problem</dt><dd>{{ w.data.glance.problem }}</dd></div>
+      <div><dt>What I did</dt><dd>{{ w.data.glance.did }}</dd></div>
+      <div><dt>The result</dt><dd>{{ w.data.glance.result }}</dd></div>
+    </dl>
+    {%- else %}
+    <p>{{ w.data.summary }}</p>
+    {%- endif %}
+    <div class="factions">
+      <a class="btn solid" href="{{ w.url | rel(from) }}">Read the case study</a>
+      {% if w.data.demo %}<a class="btn" href="{{ w.url | rel(from) }}#demo"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.6 6z"/></svg>Watch the demo</a>{% endif %}
+    </div>
+  </div>
+</li>
+{% endmacro %}
+
+{# Grid card used on the Projects and Experience pages and for the smaller projects. #}
+{% macro workCard(w, from) %}
+<li class="wcard">
+  <a class="media" href="{{ w.url | rel(from) }}" tabindex="-1" aria-hidden="true">{{ tile(w, from) }}</a>
+  <div class="wbody">
+    <div class="kicker"><b>{{ w.data.kind }}</b><span class="nowrap">{{ w.data.period }}</span></div>
+    <h3><a href="{{ w.url | rel(from) }}">{{ w.data.title }}</a></h3>
+    <p>{{ w.data.summary }}</p>
+    {% if w.data.metric %}<div class="stat"><b>{{ w.data.metric }}</b><span>{{ w.data.metricLabel }}</span></div>{% endif %}
+  </div>
+</li>
+{% endmacro %}
+
+{# One role on the experience timeline. #}
+{% macro timelineRow(e, from) %}
+<li class="trow">
+  <span class="tdate">{{ e.data.period }}</span>
+  <div class="tbody">
+    <h3><a href="{{ e.url | rel(from) }}">{{ e.data.role }}{% if e.data.org %}, {{ e.data.org }}{% endif %}</a>{% if e.data.demo %} <span class="badge inline"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1.2v9.6L10.6 6z"/></svg>Demo</span>{% endif %}</h3>
+    <p>{{ e.data.summary }}</p>
+  </div>
+  {% if e.data.metric %}<div class="tstat"><b>{{ e.data.metric }}</b><span>{{ e.data.metricLabel }}</span></div>{% endif %}
+</li>
+{% endmacro %}
+
+{% macro postRow(w, from) %}
+<li>
+  <span class="when">{{ w.date | monthYear }}</span>
+  <div>
+    <h3><a href="{{ w.url | rel(from) }}">{{ w.data.title }}</a></h3>
+    <p>{{ w.data.summary }}</p>
+  </div>
+  <span class="len">{{ w.content | readingTime }}</span>
+</li>
+{% endmacro %}
+
+{# YouTube-style thumbnail card: tile with the key number in the corner, then title and details. #}
+{% macro ytCard(w, from) %}
+<li class="yt" data-kind="{{ w.data.kind | lower }}"{% if w.data.demo %} data-demo="yes"{% endif %}>
+  <a class="thumb" href="{{ w.url | rel(from) }}" tabindex="-1" aria-hidden="true">{{ tile(w, from) }}{% if w.data.metric %}<span class="len-pill">{{ w.data.metric }}</span>{% endif %}</a>
+  <div class="ytinfo">
+    <span class="ava" aria-hidden="true">KO</span>
+    <div>
+      <h3><a href="{{ w.url | rel(from) }}">{{ w.data.title }}</a></h3>
+      <p class="ytmeta">{{ w.data.kind }}{% if w.data.org %}, {{ w.data.org }}{% endif %}</p>
+      <p class="ytmeta">{% if w.data.isPost %}{{ w.date | monthYear }}{% else %}{{ w.data.period }}{% endif %}{% if w.data.metricLabel %} · {{ w.data.metric }} {{ w.data.metricLabel }}{% endif %}</p>
+    </div>
+  </div>
+</li>
+{% endmacro %}
+
+{# Small "Up next" item beside the player. #}
+{% macro ytNext(w, from) %}
+<li class="ytn">
+  <a class="thumb" href="{{ w.url | rel(from) }}" tabindex="-1" aria-hidden="true">{{ tile(w, from) }}{% if w.data.metric %}<span class="len-pill">{{ w.data.metric }}</span>{% endif %}</a>
+  <div>
+    <h3><a href="{{ w.url | rel(from) }}">{{ w.data.title }}</a></h3>
+    <p class="ytmeta">{{ w.data.kind }}</p>
+    <p class="ytmeta">{% if w.data.isPost %}{{ w.date | monthYear }}{% else %}{{ w.data.period }}{% endif %}</p>
+  </div>
+</li>
+{% endmacro %}

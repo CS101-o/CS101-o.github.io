@@ -1,0 +1,11 @@
+<header class="bar">
+  <div class="wrap">
+    <a class="me" href="{{ '/index.html' | rel(page.url) }}"><i aria-hidden="true"></i>{{ site.name }}</a>
+    <nav aria-label="Main">
+      <a href="{{ '/index.html#work' | rel(page.url) }}"{% if kind == "Project" or kind == "Experience" or section == "Projects" or section == "Experience" %} aria-current="page"{% endif %}>Work</a>
+      <a href="{{ '/writing/index.html' | rel(page.url) }}"{% if kind == "Writing" or section == "Writing" %} aria-current="page"{% endif %}>Writing</a>
+      <a href="{{ site.cv | rel(page.url) }}">CV</a>
+      <a class="pill" href="{{ '/index.html#contact' | rel(page.url) }}">Contact</a>
+    </nav>
+  </div>
+</header>

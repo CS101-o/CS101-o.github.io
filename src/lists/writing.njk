@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+permalink: /writing/index.html
+title: Writing
+section: Writing
+summary: Kaan Oktem's longer pieces on building machine-learning systems and checking whether they really work.
+---
+{% from "partials/cards.njk" import postRow %}
+<main class="wrap">
+  <header class="page-top">
+    <h1>Writing</h1>
+    <p>Longer pieces on building machine-learning systems, and on checking whether they really work.</p>
+  </header>
+  <ol class="posts">
+    {%- for w in collections.writing %}{{ postRow(w, page.url) }}{% endfor %}
+  </ol>
+</main>
